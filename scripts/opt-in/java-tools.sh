@@ -7,7 +7,7 @@ privacy_note "IntelliJ IDEA: Settings → Appearance & Behavior → System Setti
 # maven and maven-deluxe both provide `mvn`, so Homebrew can only link one of them.
 if brew list --formula maven >/dev/null 2>&1; then
   echo "Skipping maven-deluxe: Homebrew's maven is already installed, and both provide mvn."
-  echo "To switch: brew unlink maven && brew install jcgay/jcgay/maven-deluxe"
+  echo "To switch to maven-deluxe: brew uninstall maven && ./setup.sh java-tools"
   MVN_FORMULA=maven
 else
   # maven-deluxe (Maven with colored output) lives in a third-party tap. Newer Homebrew refuses
