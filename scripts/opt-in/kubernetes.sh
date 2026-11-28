@@ -3,7 +3,7 @@ echo "Installing common Kubernetes tooling"
 
 # Independent installs; don't stop if one fails
 set +e
-brew install kubectl
+brew install kubernetes-cli  # kubectl (Homebrew's formula name; `kubectl` is only an alias)
 brew install helm       # package manager
 brew install k9s        # terminal UI
 brew install kubectx    # context switcher (also provides kubens)
@@ -27,7 +27,7 @@ append_once 'autoload -Uz compinit' ~/.zshrc
 append_once 'compinit' ~/.zshrc
 
 # Checked at the end of the run (scripts/helpers/smoke.sh)
-smoke kubectl 'kubectl version --client'
+smoke kubernetes-cli 'kubectl version --client'
 smoke helm 'helm version'
 smoke k9s 'k9s version'
 smoke kubectx 'command -v kubectx kubens'
