@@ -53,9 +53,12 @@ github() {
 rate_limited() { jq -e '.message? // empty | test("rate limit")' <<< "$1" >/dev/null 2>&1; }
 
 # Print "formula NAME" / "cask NAME" for every `brew install` in the install scripts.
+# Lines that only print a command (echo/printf hints) are skipped, and quotes are dropped so
+# an install inside a quoted command (e.g. one queued with post_install) still parses.
 packages() {
-  grep -hE '^[^#]*(^|[;&|[:space:]])brew install ' scripts/common/*.sh scripts/opt-in/*.sh |
-    sed -E 's/#.*//; s/.*brew install//; s/(\|\||&&|;|\||>).*//' |
+  grep -hE '^[^#]*(^|[;&|[:space:]"'\''])brew install ' scripts/common/*.sh scripts/opt-in/*.sh |
+    grep -vE '^[[:space:]]*(echo|printf)[[:space:]]' |
+    sed -E 's/#.*//; s/.*brew install//; s/(\|\||&&|;|\||>).*//; s/["'\'']//g' |
     while read -r line; do
       kind=formula
       [[ " $line " == *" --cask "* ]] && kind=cask
