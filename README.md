@@ -100,6 +100,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `docker-cli` | Docker CLI + Compose (no engine) | Container CLI | 🟢 FOSS | No |
 | `docker-desktop` | Docker Desktop app + engine | Container app | 🔴 Proprietary | ⚠️ Usage statistics and crash reports, on by default; setup reminds you where to turn them off; Docker account |
 | `firefox` | Mozilla Firefox | Browser | 🟡 Mixed | Telemetry and Studies turned off by this setup (Mozilla enterprise policy) |
+| `git-cola` | Graphical Git client, with the `git dag` history viewer | Git GUI | 🟢 FOSS | No |
 | `git-duet` | Pair-programming commit attribution (older; can't be installed alongside `git-mob`) | Git tool | 🟢 FOSS | No |
 | `git-mob` | Pair/mob-programming co-author trailers (recommended) | Git tool | 🟢 FOSS | No |
 | `gitleaks` | Blocks commits that contain secrets (optional global pre-commit hook) | Security | 🟢 FOSS | No |
