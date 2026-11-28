@@ -32,10 +32,11 @@ When you add an install, add a check for it (see CLAUDE.md).
 [check-staleness.sh](.github/scripts/check-staleness.sh) finds every `brew install` in the scripts and checks each package upstream, without installing anything:
 
 - **Fails** if Homebrew has disabled or removed the package, since it won't install any more. This is what happened to `chromium` and `fly`.
-- **Warns** if Homebrew has deprecated it, its GitHub repo is archived, or the repo hasn't had a commit in 180 days (`STALE_DAYS`). A warning means "take a look": some finished tools don't need updates.
-- Lists packages that aren't on GitHub as `unknown`.
+- **Warns** if Homebrew has deprecated it, its GitHub repo is archived, or the repo has had neither a commit nor a release in 180 days (`STALE_DAYS`). A warning means "take a look": some finished tools don't need updates.
+- For packages not on GitHub (GNU tools, closed-source apps), it dates the current version from Homebrew's own history instead: each release is committed to homebrew-core or homebrew-cask as `<name> <version>`. It warns when that's more than 365 days old (`RELEASE_STALE_DAYS`).
+- For third-party taps, it reads the formula from the tap's repo to find its GitHub upstream, or else dates the formula's last change in the tap.
 
-CI runs it on every push, every pull request and weekly. To run it locally, you need a GitHub token for the full list, because GitHub allows only 60 API calls an hour without one:
+CI runs it on every push, every pull request and weekly; a full run takes about 4 minutes, because GitHub's commit search (used for release dates) is limited to 30 calls a minute. To run it locally, you need a GitHub token for the full list, because GitHub allows only 60 API calls an hour without one:
 
 ```bash
 GITHUB_TOKEN=$(gh auth token) .github/scripts/check-staleness.sh

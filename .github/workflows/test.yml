@@ -80,8 +80,9 @@ jobs:
       - name: ShellCheck (errors only)
         run: find . -name '*.sh' -print0 | xargs -0 shellcheck --shell=bash --severity=error
 
-  # Fast, no installs: fails on packages Homebrew disabled or removed, and warns on ones
-  # that are deprecated, archived or haven't had a commit in 180 days.
+  # No installs: fails on packages Homebrew disabled or removed, and warns on ones that are
+  # deprecated, archived, or have had no commit or release in 180 days (365 for packages not
+  # on GitHub, dated from Homebrew's own history).
   staleness:
     runs-on: ubuntu-latest
     steps:
