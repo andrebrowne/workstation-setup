@@ -131,6 +131,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `spring-boot` | Spring Boot CLI (installs Temurin 25 first if there's no JDK) | Framework CLI | 🟢 FOSS | No |
 | `terraform` | Terraform (HashiCorp tap) | IaC | 🟡 Mixed | Version and security checks to HashiCorp (`CHECKPOINT_DISABLE=1`) |
 | `warp` | AI / collaborative terminal | Terminal | 🔴 Proprietary | ⚠️ Analytics and crash reports, on by default; setup reminds you where to turn them off; AI features send commands to the cloud |
+| `wireshark` | Network protocol analyzer: the Wireshark app, tshark and capture permissions | Network tool | 🟢 FOSS | Update checks |
 | `zed` | High-performance code editor | Editor | 🟡 Mixed | Crash reports and usage metrics turned off by this setup (in a new settings file; otherwise it tells you how) |
 
 **Privacy** is the license. **Sends data?** is what the tool sends on its own: ⚠️ marks usage data or telemetry that stays on unless you turn it off yourself; where an app has no setting this setup can change, setup prints where to find it and lists those again at the end. "Turned off by this setup" means it ships off, and a smoke check makes sure it stays that way. **No** means it only downloads what it needs and talks to the servers you point it at. This comes from each tool's own docs as of November 2026; tools change, so check before you rely on it.
