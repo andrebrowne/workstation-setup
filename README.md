@@ -112,6 +112,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `java-openjdk` | Latest Homebrew OpenJDK (may be non-LTS) + java-tools | Language | 🟢 FOSS | No (IntelliJ: see `java-tools`) |
 | `java-tools` | Maven, Gradle + IntelliJ IDEA | Build / IDE | 🟡 Mixed | IntelliJ IDEA: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
 | `kubernetes` | kubectl, helm, k9s, kubectx, kustomize, stern | Kubernetes tools | 🟢 FOSS | No |
+| `meld` | Visual diff and merge tool (optionally git's difftool and mergetool) | Diff tool | 🟢 FOSS | No |
 | `mise` | Polyglot runtime / version manager | Version manager | 🟢 FOSS | Download statistics turned off by this setup |
 | `modern-cli` | gh (telemetry turned off), ripgrep, fd, bat, eza, fzf, zoxide, delta, shellcheck, trufflehog, lazygit, starship… | CLI tools | 🟢 FOSS | gh telemetry (turned off by this setup); trufflehog tries found credentials against their providers; tealdeer downloads its pages from GitHub |
 | `nix` | Nix package manager (Determinate installer) | Package manager | 🟢 FOSS | Determinate telemetry and crash reports turned off by this setup (for the installer and the shell) |
