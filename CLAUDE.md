@@ -32,7 +32,7 @@ Every script is **sourced, not executed**, so they all share one shell and these
 
 - `scripts/common/` — always installed. Order in `setup.sh` matters (homebrew → oh-my-zsh → editors → git → git-aliases → applications → developer-utilities → unix → configuration-osx).
 - `scripts/opt-in/` — one file per component; the filename **is** the CLI argument. Adding a component = adding a `<name>.sh` here (no registration needed).
-- `scripts/helpers/` — sourced function libraries, not install scripts: `telemetry.sh` (opt-in PostHog reporting), `shell-config.sh` (`append_once`), `post-install.sh` (`post_install`) and `smoke.sh` (`smoke`, `smoke_app`). `setup.sh` sources them before anything else, and so does the CI opt-in runner (`.github/scripts/install-opt-ins.sh`), which sources each opt-in on its own.
+- `scripts/helpers/` — sourced function libraries, not install scripts: `telemetry.sh` (opt-in PostHog reporting), `shell-config.sh` (`append_once`), `post-install.sh` (`post_install`) and `smoke.sh` (`smoke`, `smoke_app`). `setup.sh` sources them before anything else, and so does the CI opt-in runner (`.github/scripts/install-opt-ins.sh`), which sources each opt-in on its own. On a pull request, CI installs only the opt-ins it changes and skips the macOS jobs for docs-only changes (`.github/scripts/ci-changes.sh`; see [TESTING.md](TESTING.md)).
 - `files/` — dotfiles and macOS `.plist` preferences that scripts copy into `~` or `~/Library/Preferences` (e.g. `configuration-osx.sh` copies the iTerm2/Rectangle plists; the `git-duet` opt-in seeds `~/.git-authors` from `files/.git-authors`).
 
 ## Conventions to follow when editing

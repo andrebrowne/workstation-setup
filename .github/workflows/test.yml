@@ -92,7 +92,25 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: .github/scripts/check-staleness.sh
 
+  # Which macOS jobs a pull request needs: docs-only changes skip both, and changed opt-ins
+  # are the only ones installed. Pushes to main, the schedule and manual runs do everything.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      setup: ${{ steps.diff.outputs.setup }}
+      opt_ins: ${{ steps.diff.outputs.opt_ins }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2 # the merge commit and its base-branch parent
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+        run: .github/scripts/ci-changes.sh | tee -a "$GITHUB_OUTPUT"
+
   setup:
+    needs: changes
+    if: needs.changes.outputs.setup == 'true'
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
@@ -103,14 +121,18 @@ jobs:
         if: ${{ !cancelled() }}
         run: .github/scripts/check-brew-log.sh setup.log
 
-  # All opt-ins in one job (macOS runners are scarce). Container runtimes and JetBrains
-  # IDEs are skipped unless ticked on the workflow_dispatch form above.
+  # The opt-ins in one job (macOS runners are scarce): all of them, or just the ones a pull
+  # request changes. Container runtimes and JetBrains IDEs are skipped unless ticked on the
+  # workflow_dispatch form above.
   opt-ins:
+    needs: changes
+    if: needs.changes.outputs.opt_ins != ''
     runs-on: macos-latest
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
-      - name: Install every opt-in
+      - name: Install the opt-ins
         env:
           INPUTS: ${{ toJSON(inputs) }}
+          OPT_INS: ${{ needs.changes.outputs.opt_ins }}
         run: .github/scripts/install-opt-ins.sh
