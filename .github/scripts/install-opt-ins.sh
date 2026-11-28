@@ -45,6 +45,13 @@ brew() {
   command brew "$@"
 }
 
+# Give new login shells the PATH a user gets: setup.sh's homebrew.sh puts brew's shellenv
+# in ~/.zprofile, which puts Homebrew's bin ahead of /usr/bin. Without it, the smoke checks
+# (run in a zsh login shell) find macOS's own tools first, e.g. /usr/bin/ctags, Apple's BSD
+# ctags, instead of Universal Ctags.
+source scripts/helpers/shell-config.sh
+append_once "eval \"\$($(type -P brew) shellenv)\"" ~/.zprofile  # type -P: the brew above is a function
+
 mkdir -p logs
 failed=()
 for script in scripts/opt-in/*.sh; do
