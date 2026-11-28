@@ -86,6 +86,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | Opt-in | Description | Type | Privacy | Sends data? |
 | --- | --- | --- | --- | --- |
 | `1password` | 1Password app + CLI | Password manager | 🔴 Proprietary | Account sync (end-to-end encrypted); usage data only if you opt in |
+| `another-redis-desktop-manager` | Redis GUI: browse and edit keys, run commands (works with Redis in a container) | Database GUI | 🟢 FOSS | Update checks (GitHub releases) |
 | `bitwarden` | Bitwarden app + CLI (self-hostable) | Password manager | 🟢 FOSS | Account sync (end-to-end encrypted; can be self-hosted) |
 | `bun` | JS runtime, bundler & package manager | Runtime | 🟢 FOSS | Analytics turned off by this setup (`telemetry = false` in `~/.bunfig.toml`) |
 | `c` | C/C++ build tools (cmake, ninja, universal-ctags…) + CLion IDE | Language / IDE | 🟡 Mixed | CLion: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |

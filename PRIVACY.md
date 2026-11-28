@@ -109,8 +109,9 @@ the JetBrains IDEs only have an in-app switch, so setup tells you where it is an
 them again at the end of the run. OrbStack has no documented switch.
 
 The other opt-ins added with these (gitleaks, git-mob, git-duet, shellcheck, the Cloud
-Foundry CLIs, the Spring Boot CLI, Temurin) have no telemetry that we know of. Installing
-Rosetta 2 for `cred-alert` (asked at the end of the run) accepts Apple's license.
+Foundry CLIs, the Spring Boot CLI, Temurin, Another Redis Desktop Manager) have no
+telemetry that we know of; Another Redis Desktop Manager checks GitHub for new releases.
+Installing Rosetta 2 for `cred-alert` (asked at the end of the run) accepts Apple's license.
 
 ## Known gaps
 
