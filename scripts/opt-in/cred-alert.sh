@@ -40,5 +40,5 @@ set -e
 smoke git-hooks-core 'test -d ~/workspace/git-hooks-core'
 # Without Rosetta it can't run yet; the post-install step above checks Rosetta instead.
 if [ -z "${CRED_ALERT_NEEDS_ROSETTA:-}" ]; then
-  smoke cred-alert-cli 'cred-alert-cli --help'
+  smoke cred-alert-cli 'cred-alert-cli version'   # --help exits 1 (go-flags treats it as an error)
 fi
