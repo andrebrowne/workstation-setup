@@ -88,7 +88,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `1password` | 1Password app + CLI | Password manager | 🔴 Proprietary | Account sync (end-to-end encrypted); usage data only if you opt in |
 | `bitwarden` | Bitwarden app + CLI (self-hostable) | Password manager | 🟢 FOSS | Account sync (end-to-end encrypted; can be self-hosted) |
 | `bun` | JS runtime, bundler & package manager | Runtime | 🟢 FOSS | Analytics turned off by this setup (`telemetry = false` in `~/.bunfig.toml`) |
-| `c` | C/C++ build tools (cmake, ninja…) + CLion IDE | Language / IDE | 🟡 Mixed | CLion: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
+| `c` | C/C++ build tools (cmake, ninja, universal-ctags…) + CLion IDE | Language / IDE | 🟡 Mixed | CLion: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
 | `claude` | Claude desktop app + Claude Code | AI agent | 🔴 Proprietary | ⚠️ Prompts and code go to Anthropic (cloud AI); Claude Code's usage metrics and error reports turned off by this setup |
 | `cloud-foundry` | cf, bosh & bbl CLIs | Platform CLI | 🟢 FOSS | No |
 | `codex` | OpenAI Codex terminal agent | AI agent | 🟡 Mixed | ⚠️ Prompts and code go to OpenAI (cloud AI) |
