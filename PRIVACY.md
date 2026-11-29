@@ -112,6 +112,10 @@ The other opt-ins added with these (gitleaks, git-mob, git-duet, shellcheck, the
 Foundry CLIs, the Spring Boot CLI, Temurin) have no telemetry that we know of. Installing
 Rosetta 2 for `cred-alert` (asked at the end of the run) accepts Apple's license.
 
+Another Redis Desktop Manager (`another-redis-desktop-manager`) has no telemetry that we
+know of either; it checks GitHub for a new release at launch and only downloads one if
+you say so.
+
 ## Known gaps
 
 These defaults are proprietary and telemetry-bearing, but have no clean drop-in
