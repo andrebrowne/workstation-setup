@@ -1,0 +1,59 @@
+name: Component request
+description: Suggest a new opt-in, a new default, or swapping out an existing tool
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repo stays lean: it only installs **generally useful** tools and prefers
+        running quickly over being complete. It also favors FOSS, telemetry-free defaults;
+        proprietary or heavier tools are usually opt-ins.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: Name and project link.
+    validations:
+      required: true
+  - type: input
+    id: homebrew
+    attributes:
+      label: Homebrew formula or cask
+      description: Everything is installed with `brew`. Name the formula or cask.
+      placeholder: e.g. brew install --cask zed
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request
+      options:
+        - New opt-in (./setup.sh <name>)
+        - Add to the defaults
+        - Replace an existing tool
+        - Remove a tool
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it generally useful?
+      description: Who would use it, and why it belongs here rather than in a project's own setup.
+    validations:
+      required: true
+  - type: dropdown
+    id: telemetry
+    attributes:
+      label: Does it send usage data by default?
+      options:
+        - "No"
+        - Yes, and it can be switched off by config or env var
+        - Yes, and only an in-app setting switches it off
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Caveats from `brew info`, shell setup it needs, alternatives you considered.

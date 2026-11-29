@@ -1,0 +1,67 @@
+name: Bug report
+description: setup.sh, a default component or an opt-in failed or misbehaved
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Before pasting logs, please remove anything personal
+        (your username, home-directory paths, hostnames). This repo is public.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: ./setup.sh java docker
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: The default script or opt-in that failed, if you know it.
+      placeholder: e.g. applications-common, java, colima
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: e.g. 26.1
+    validations:
+      required: true
+  - type: dropdown
+    id: chip
+    attributes:
+      label: Mac
+      options:
+        - Apple Silicon
+        - Intel
+    validations:
+      required: true
+  - type: dropdown
+    id: fresh
+    attributes:
+      label: Machine state
+      options:
+        - Fresh machine (first run)
+        - Re-run on a machine this script already set up
+        - Existing machine, first run of this script
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Relevant output
+      description: The failing part of the setup output, including any `Smoke check failed:` lines.
+      render: shell
+  - type: textarea
+    id: brew-doctor
+    attributes:
+      label: brew doctor output
+      description: If the error came from `brew`, paste the output of `brew doctor`.
+      render: shell

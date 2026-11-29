@@ -152,7 +152,7 @@ See [PRIVACY.md](PRIVACY.md) for the full statement — what is (and isn't) coll
 
 ## Having problems?
 
-If you're having problems using the setup script, please let us know by [opening an issue](https://github.com/pivotalumni/workstation-setup/issues/new).
+If you're having problems using the setup script, please let us know by [opening an issue](https://github.com/andrebrowne/workstation-setup/issues/new/choose).
 
 If you see errors from `brew`, try running `brew doctor` and include the diagnostic output in your issue submission.
 
