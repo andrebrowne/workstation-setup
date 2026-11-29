@@ -100,6 +100,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `docker-cli` | Docker CLI + Compose (no engine) | Container CLI | 🟢 FOSS | No |
 | `docker-desktop` | Docker Desktop app + engine | Container app | 🔴 Proprietary | ⚠️ Usage statistics and crash reports, on by default; setup reminds you where to turn them off; Docker account |
 | `firefox` | Mozilla Firefox | Browser | 🟡 Mixed | Telemetry and Studies turned off by this setup (Mozilla enterprise policy) |
+| `git-cola` | Graphical Git client, with the `git dag` history viewer | Git GUI | 🟢 FOSS | No |
 | `git-duet` | Pair-programming commit attribution (older; can't be installed alongside `git-mob`) | Git tool | 🟢 FOSS | No |
 | `git-mob` | Pair/mob-programming co-author trailers (recommended) | Git tool | 🟢 FOSS | No |
 | `gitleaks` | Blocks commits that contain secrets (optional global pre-commit hook) | Security | 🟢 FOSS | No |
@@ -111,6 +112,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `java-openjdk` | Latest Homebrew OpenJDK (may be non-LTS) + java-tools | Language | 🟢 FOSS | No (IntelliJ: see `java-tools`) |
 | `java-tools` | Maven, Gradle + IntelliJ IDEA | Build / IDE | 🟡 Mixed | IntelliJ IDEA: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
 | `kubernetes` | kubectl, helm, k9s, kubectx, kustomize, stern | Kubernetes tools | 🟢 FOSS | No |
+| `meld` | Visual diff and merge tool (optionally git's difftool and mergetool) | Diff tool | 🟢 FOSS | No |
 | `mise` | Polyglot runtime / version manager | Version manager | 🟢 FOSS | Download statistics turned off by this setup |
 | `modern-cli` | gh (telemetry turned off), ripgrep, fd, bat, eza, fzf, zoxide, delta, shellcheck, trufflehog, lazygit, starship… | CLI tools | 🟢 FOSS | gh telemetry (turned off by this setup); trufflehog tries found credentials against their providers; tealdeer downloads its pages from GitHub |
 | `nix` | Nix package manager (Determinate installer) | Package manager | 🟢 FOSS | Determinate telemetry and crash reports turned off by this setup (for the installer and the shell) |
@@ -129,6 +131,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `spring-boot` | Spring Boot CLI (installs Temurin 25 first if there's no JDK) | Framework CLI | 🟢 FOSS | No |
 | `terraform` | Terraform (HashiCorp tap) | IaC | 🟡 Mixed | Version and security checks to HashiCorp (`CHECKPOINT_DISABLE=1`) |
 | `warp` | AI / collaborative terminal | Terminal | 🔴 Proprietary | ⚠️ Analytics and crash reports, on by default; setup reminds you where to turn them off; AI features send commands to the cloud |
+| `wireshark` | Network protocol analyzer: the Wireshark app, tshark and capture permissions | Network tool | 🟢 FOSS | Update checks |
 | `zed` | High-performance code editor | Editor | 🟡 Mixed | Crash reports and usage metrics turned off by this setup (in a new settings file; otherwise it tells you how) |
 
 **Privacy** is the license. **Sends data?** is what the tool sends on its own: ⚠️ marks usage data or telemetry that stays on unless you turn it off yourself; where an app has no setting this setup can change, setup prints where to find it and lists those again at the end. "Turned off by this setup" means it ships off, and a smoke check makes sure it stays that way. **No** means it only downloads what it needs and talks to the servers you point it at. This comes from each tool's own docs as of November 2026; tools change, so check before you rely on it.
