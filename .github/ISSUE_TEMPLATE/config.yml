@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Privacy and telemetry
+    url: https://github.com/pivotalumni/workstation-setup/blob/main/PRIVACY.md
+    about: What setup.sh reports (only if you opt in), and the privacy posture of each installed app.
