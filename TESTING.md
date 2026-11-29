@@ -8,8 +8,17 @@ There are two ways to test, and they complement each other:
 
 | | Where | Good for |
 |---|---|---|
-| **CI** ([test.yml](.github/workflows/test.yml)) | GitHub's fresh `macos-latest` runners, on every push | The default run and every opt-in, without using your machine |
+| **CI** ([test.yml](.github/workflows/test.yml)) | GitHub's fresh `macos-latest` runners, on pushes to `main`, pull requests and weekly | The default run and every opt-in, without using your machine. A pull request runs only what it changes (see below) |
 | **Tart** (this guide) | A VM on your own Mac | Trying a change before you push, watching the GUI, poking around afterwards, testing re-runs |
+
+**What a pull request runs.** The macOS jobs are slow and GitHub has few macOS runners, so [ci-changes.sh](.github/scripts/ci-changes.sh) looks at the files a pull request changes and picks the jobs it needs:
+
+- only docs (`*.md`, `LICENSE`) or `test/`: no macOS jobs, just the lint and staleness checks;
+- opt-in scripts: just those opt-ins, plus any opt-in that sources one of them (`java` sources `java-tools`);
+- `setup.sh` or `scripts/common/`: the default run;
+- anything else (the helpers, `files/`, the workflow): everything.
+
+Pushes to `main`, the weekly run and manual runs always do everything.
 
 ## Smoke checks: does each tool actually run?
 

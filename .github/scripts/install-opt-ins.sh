@@ -10,6 +10,8 @@
 #
 # Environment variables:
 #   - INPUTS: the workflow_dispatch inputs as JSON, e.g. {"colima":true,"pycharm":true}
+#   - OPT_INS: the opt-ins to install, space-separated, or "all" (the default). Pull
+#     requests pass just the ones they change (see ci-changes.sh).
 #
 
 set -o pipefail
@@ -52,9 +54,18 @@ brew() {
 source scripts/helpers/shell-config.sh
 append_once "eval \"\$($(type -P brew) shellenv)\"" ~/.zprofile  # type -P: the brew above is a function
 
+scripts=()
+if [ "${OPT_INS:-all}" = all ]; then
+  scripts=(scripts/opt-in/*.sh)
+else
+  for name in $OPT_INS; do
+    scripts+=("scripts/opt-in/$name.sh")
+  done
+fi
+
 mkdir -p logs
 failed=()
-for script in scripts/opt-in/*.sh; do
+for script in "${scripts[@]}"; do
   name=$(basename "$script" .sh)
   if [[ " ${container_opt_ins[*]} " == *" $name "* ]] && ! enabled "$name"; then
     echo "Skipping $name on CI (enable it from the workflow_dispatch form)"

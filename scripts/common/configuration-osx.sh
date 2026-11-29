@@ -31,12 +31,16 @@ dockutil --add /Applications/Ghostty.app
 killall -u $USER cfprefsd
 
 echo "Configuring Rectangle"
+# The shipped prefs already pick the shortcuts and preset the one-time first-launch
+# prompts (welcome/shortcut choice, problem apps, macOS tiling), so Rectangle opens to
+# just its Accessibility request.
 cp "${MY_DIR}/files/com.knollsoft.Rectangle.plist" ~/Library/Preferences/com.knollsoft.Rectangle.plist
-# Opening an app can time out (macOS error -1712) or need a click; that's no reason to stop.
-open /Applications/Rectangle.app || echo "Couldn't open Rectangle; open it from Applications to finish its setup."
 
-echo "Configuring FlyCut"
-open /Applications/Flycut.app || echo "Couldn't open Flycut; open it from Applications to finish its setup."
+# Opening an app blocks until it finishes launching, which waits on any dialog
+# (Gatekeeper's first-open check, a permission request): with no one to answer it, setup
+# hangs. So opening Rectangle and Flycut is offered at the end instead.
+post_install "Open Rectangle to finish its setup (it asks for Accessibility access)?" "open -a Rectangle" "pgrep -x Rectangle"
+post_install "Open Flycut to finish its setup?" "open -a Flycut" "pgrep -x Flycut"
 
 # Checked at the end of the run (scripts/helpers/smoke.sh)
 smoke dockutil 'dockutil --version'

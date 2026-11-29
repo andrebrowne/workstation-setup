@@ -136,7 +136,7 @@ See [PRIVACY.md](PRIVACY.md) for the privacy posture of the tools installed **by
 
 ### Optional steps after setup
 
-A few opt-ins have follow-up steps that cost something or are your call: starting a Podman VM or a Colima background service, opening OrbStack to finish its setup, or switching your prompt to Starship. Setup doesn't do these on its own. At the end of the run it asks about each one (default *no*) and saves the list to `~/workstation-post-install.sh`, so you can run it again later. Set `SKIP_POST_INSTALL=1` to skip the questions; the file is still saved.
+Some installs have follow-up steps that cost something or are your call: opening Rectangle and Flycut (they ask for Accessibility access), starting a Podman VM or a Colima background service, opening OrbStack to finish its setup, or switching your prompt to Starship. Setup doesn't do these on its own. At the end of the run it asks about each one (default *no*) and saves the list to `~/workstation-post-install.sh`, so you can run it again later. Set `SKIP_POST_INSTALL=1` to skip the questions; the file is still saved.
 
 ## Analytics
 
