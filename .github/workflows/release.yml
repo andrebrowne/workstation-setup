@@ -1,0 +1,84 @@
+name: release
+
+# Cuts a release from main: Actions → release → Run workflow (with "Use workflow from" on
+# main). Tags the commit with the next calendar version, YYYY.MM.N (.github/scripts/
+# next-version.sh), and publishes a GitHub release with notes generated from the pull
+# requests merged since the last one. Any other branch is refused.
+#
+# The "Release tags" tag ruleset blocks every tag except those made by the release GitHub App,
+# whose key only this job can read (the "release" environment is limited to main), so every
+# release is a commit on main. The environment holds the app's ID (variable RELEASE_APP_ID) and
+# private key (secret RELEASE_APP_PRIVATE_KEY); see "Releases" in the README.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: print the version it would release, and stop'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read    # the tag and the release are made with the app's token, not this one
+
+concurrency:
+  group: release    # two runs at once would pick the same version
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release   # main only; holds the release app's ID and key
+    steps:
+      - name: Refuse anything but main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error title=Releases come from main only::This run is on $GITHUB_REF. Run it again with \"Use workflow from\" set to main."
+          exit 1
+
+      - name: Check the release app is set up
+        env:
+          APP_ID: ${{ vars.RELEASE_APP_ID }}
+          HAS_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY != '' }}
+        run: |
+          if [ -z "$APP_ID" ] || [ "$HAS_KEY" != true ]; then
+            echo "::error title=Release app not set up::The release environment needs the variable RELEASE_APP_ID and the secret RELEASE_APP_PRIVATE_KEY (see Releases in the README)."
+            exit 1
+          fi
+
+      # Even in a dry run, so a dry run proves the app works.
+      - name: Sign in as the release app
+        id: app
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # all tags, to number the release and find what's new
+
+      - name: Pick the version
+        id: version
+        run: |
+          # A run that waited in the queue may be behind main: release what main is now.
+          git fetch --quiet origin main
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "::error title=main has moved::main is now at $(git rev-parse --short origin/main), not $(git rev-parse --short "$GITHUB_SHA"). Run the workflow again."
+            exit 1
+          fi
+          if tagged=$(git describe --tags --exact-match "$GITHUB_SHA" 2>/dev/null); then
+            echo "::error title=Already released::This commit is already $tagged; merge something new first."
+            exit 1
+          fi
+          version=$(.github/scripts/next-version.sh)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Next release: $version ($(git rev-parse --short "$GITHUB_SHA"))" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Tag and publish the release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}   # the ruleset lets only the app make tags
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
+          echo "Released [$VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$VERSION)" >> "$GITHUB_STEP_SUMMARY"

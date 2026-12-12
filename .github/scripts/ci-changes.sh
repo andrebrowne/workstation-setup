@@ -40,6 +40,8 @@ while IFS= read -r file; do
   case "$file" in
     *.md | LICENSE | test/* | .github/scripts/check-staleness.sh)
       ;;                                        # docs, local VM tests, the ubuntu-only check
+    .github/workflows/release.yml | .github/scripts/next-version.sh)
+      ;;                                        # releasing installs nothing
     scripts/opt-in/*.sh)
       [ -e "$file" ] && add_opt_in "$(basename "$file" .sh)" ;;   # a deleted opt-in needs no run
     .github/scripts/install-opt-ins.sh)

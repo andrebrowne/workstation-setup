@@ -150,6 +150,18 @@ SKIP_ANALYTICS=1 ./setup.sh java ruby node golang c docker-cli
 
 See [PRIVACY.md](PRIVACY.md) for the full statement — what is (and isn't) collected, and the privacy posture of the apps installed by default.
 
+## Releases
+
+Releases are dated: `YYYY.MM.N`, where `N` counts that month's releases from 0 (`2026.12.0`, `2026.12.1`, then `2027.01.0`). Each one is a commit on `main`, with notes listing the pull requests merged since the last release. Cloning gets you the latest `main`. To use a release instead, check out its tag, e.g. `git checkout 2026.12.0`. Breaking changes, such as a removed opt-in or a changed default, are called out at the top of a release's notes.
+
+Maintainers cut a release from the **Actions** tab: **release → Run workflow**, with "Use workflow from" set to `main` (tick **Dry run** to see the version first). The workflow refuses any other branch, and only it can create tags.
+
+One-time setup, in the repository that cuts releases:
+
+- A GitHub App owned by the organization, with **Contents: Read and write** and no webhook, installed on this repository only.
+- An environment called `release`, limited to the `main` branch, holding the app's ID as the variable `RELEASE_APP_ID` and a private key from the app as the secret `RELEASE_APP_PRIVATE_KEY`.
+- A tag ruleset, "Release tags", that blocks creating, updating and deleting all tags, with the app as its only bypass.
+
 ## Having problems?
 
 If you're having problems using the setup script, please let us know by [opening an issue](https://github.com/pivotalumni/workstation-setup/issues/new/choose).
