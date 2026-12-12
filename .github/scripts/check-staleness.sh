@@ -12,9 +12,10 @@
 #   - for a third-party tap (owner/tap/name), reads the formula from the tap's repo for its
 #     GitHub upstream, or else dates the formula's last change in the tap (taps change on release)
 #
-# Disabled or missing packages fail the check (they no longer install). Deprecated, archived
-# or stale packages (no commit in STALE_DAYS, or no release in RELEASE_STALE_DAYS) are
-# warnings only: some finished tools are fine.
+# Disabled or missing packages fail the check (they no longer install); a lookup that still
+# fails after retries is a warning, not a failure. Deprecated, archived or stale packages (no
+# commit in STALE_DAYS, or no release in RELEASE_STALE_DAYS) are warnings only: some finished
+# tools are fine.
 #
 # Needs curl and jq. GitHub allows 60 unauthenticated API calls an hour and this makes about
 # two per package, so set GITHUB_TOKEN (CI does; locally: GITHUB_TOKEN=$(gh auth token)).
@@ -38,6 +39,9 @@ STALE_DAYS="${STALE_DAYS:-180}"
 RELEASE_STALE_DAYS="${RELEASE_STALE_DAYS:-365}"
 SEARCH_DELAY=6.1                          # commit search: 10 calls a minute without a token
 [ -n "${GITHUB_TOKEN:-}" ] && SEARCH_DELAY=2.1   # 30 a minute with one
+# One failed request (a reset connection, a 5xx) mustn't read as "missing": retry those.
+# Without -f an HTTP error such as 404 isn't a curl error, so it comes back at once.
+RETRY="--retry 3 --retry-all-errors --retry-delay 2 --max-time 30"
 
 in_ci() { [ "${GITHUB_ACTIONS:-}" = true ]; }
 warn() { if in_ci; then echo "::warning title=$1::$2"; fi; printf '  %-8s %-28s %s\n' WARN "$1" "$2"; }
@@ -47,7 +51,19 @@ ok() { printf '  %-8s %-28s %s\n' "$2" "$1" "$3"; }
 github() {
   local auth=()
   [ -n "${GITHUB_TOKEN:-}" ] && auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
-  curl -sL ${auth[@]+"${auth[@]}"} -H "Accept: application/vnd.github+json" "https://api.github.com/$1"
+  curl -sL $RETRY ${auth[@]+"${auth[@]}"} -H "Accept: application/vnd.github+json" "https://api.github.com/$1"
+}
+
+# Homebrew's JSON for KIND NAME, in $json. Returns 0 if found, 1 if Homebrew has no such
+# package (HTTP 404), 2 if the API couldn't be read (a blip that outlasted the retries).
+homebrew_json() {
+  local resp
+  resp=$(curl -sL $RETRY -w '\n%{http_code}' "https://formulae.brew.sh/api/$1/$2.json")
+  http_code=${resp##*$'\n'}
+  json=${resp%$'\n'*}
+  [ "$http_code" = 200 ] && jq -e . <<< "$json" >/dev/null 2>&1 && return 0
+  [ "$http_code" = 404 ] && return 1
+  return 2
 }
 
 rate_limited() { jq -e '.message? // empty | test("rate limit")' <<< "$1" >/dev/null 2>&1; }
@@ -170,7 +186,11 @@ check_tap() {
   tree=$(github "repos/$taprepo/git/trees/HEAD?recursive=1")
   if ! jq -e '.tree' <<< "$tree" >/dev/null 2>&1; then
     rate_limited "$tree" && { echo "GitHub API rate limit reached. Set GITHUB_TOKEN and run again." >&2; exit 2; }
-    fail "$name" "tap repo $taprepo not found"
+    if [ "$(jq -r '.message? // empty' <<< "$tree" 2>/dev/null)" = "Not Found" ]; then
+      fail "$name" "tap repo $taprepo not found"
+    else
+      warn "$name" "couldn't read tap repo $taprepo from GitHub, so not checked"
+    fi
     return
   fi
   file=$(jq -r --arg f "$formula.rb" '.tree[].path | select(. == $f or endswith("/" + $f))' <<< "$tree" | head -1)
@@ -178,7 +198,7 @@ check_tap() {
     fail "$name" "no $formula.rb in $taprepo (renamed or removed?)"
     return
   fi
-  rb=$(curl -sfL "https://raw.githubusercontent.com/$taprepo/HEAD/$file")
+  rb=$(curl -sfL $RETRY "https://raw.githubusercontent.com/$taprepo/HEAD/$file")
   repo=$(grep -E '^[[:space:]]*(url|homepage)[[:space:]]' <<< "$rb" | github_repo)
   if [ -n "$repo" ] && check_github "$name" "$repo"; then
     return
@@ -199,8 +219,11 @@ while read -r kind name; do
     continue
   fi
 
-  json=$(curl -sfL "https://formulae.brew.sh/api/$kind/$name.json") || {
-    fail "$name" "no $kind by this name in Homebrew (renamed, removed, or an alias?)"; continue; }
+  homebrew_json "$kind" "$name"
+  case $? in
+    1) fail "$name" "no $kind by this name in Homebrew (renamed, removed, or an alias?)"; continue ;;
+    2) warn "$name" "couldn't read Homebrew's API (HTTP $http_code), so not checked"; continue ;;
+  esac
   if [ "$(jq -r '.disabled' <<< "$json")" = true ]; then
     fail "$name" "disabled in Homebrew: $(jq -r '.disable_reason // "no reason given"' <<< "$json") (since $(jq -r '.disable_date // "?"' <<< "$json"))"
     continue
