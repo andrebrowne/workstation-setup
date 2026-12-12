@@ -19,6 +19,8 @@ ENABLE_ANALYTICS=1 ./setup.sh java    # opt in to usage reporting (off by defaul
 
 To sanity-check a script without installing anything, `bash -n scripts/.../foo.sh` (syntax check) since there is no test suite. For a real install without touching the host, `./test/tart.sh run [opt-ins...]` runs `setup.sh` in a throwaway macOS VM, and `./test/tart.sh run-all [names...]` tests the defaults and every opt-in with smoke, re-run, post-install and shell checks ([TESTING.md](TESTING.md)); `test/` is never sourced by `setup.sh`. A full `run-all` appends to the committed `test/coverage-history.jsonl`; `./test/coverage.sh report` shows the trend, regressions and run times, and `./test/coverage.sh estimate [names...]` says how long a run should take. The repo is public: that file (and anything else committed) must never hold local paths, user/host names, IPs or log text.
 
+Releases use calendar versions, `YYYY.MM.N` (`.github/scripts/next-version.sh`), and are cut only by the manual `release` workflow from `main` (`.github/workflows/release.yml`); a tag ruleset stops tags from being made any other way. Don't create tags or releases by hand.
+
 ## Architecture
 
 `setup.sh` is the orchestrator:
