@@ -3,8 +3,12 @@ name: release
 # Cuts a release from main: Actions → release → Run workflow (with "Use workflow from" on
 # main). Tags the commit with the next calendar version, YYYY.MM.N (.github/scripts/
 # next-version.sh), and publishes a GitHub release with notes generated from the pull
-# requests merged since the last one. Any other branch is refused, and the "Release tags"
-# tag ruleset lets only this workflow create tags, so every release is a commit on main.
+# requests merged since the last one. Any other branch is refused.
+#
+# The "Release tags" tag ruleset blocks every tag except those made by the release GitHub App,
+# whose key only this job can read (the "release" environment is limited to main), so every
+# release is a commit on main. The environment holds the app's ID (variable RELEASE_APP_ID) and
+# private key (secret RELEASE_APP_PRIVATE_KEY); see "Releases" in the README.
 on:
   workflow_dispatch:
     inputs:
@@ -14,7 +18,7 @@ on:
         default: false
 
 permissions:
-  contents: write   # create the tag and the release
+  contents: read    # the tag and the release are made with the app's token, not this one
 
 concurrency:
   group: release    # two runs at once would pick the same version
@@ -23,12 +27,31 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment: release   # main only; holds the release app's ID and key
     steps:
       - name: Refuse anything but main
         if: github.ref != 'refs/heads/main'
         run: |
           echo "::error title=Releases come from main only::This run is on $GITHUB_REF. Run it again with \"Use workflow from\" set to main."
           exit 1
+
+      - name: Check the release app is set up
+        env:
+          APP_ID: ${{ vars.RELEASE_APP_ID }}
+          HAS_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY != '' }}
+        run: |
+          if [ -z "$APP_ID" ] || [ "$HAS_KEY" != true ]; then
+            echo "::error title=Release app not set up::The release environment needs the variable RELEASE_APP_ID and the secret RELEASE_APP_PRIVATE_KEY (see Releases in the README)."
+            exit 1
+          fi
+
+      # Even in a dry run, so a dry run proves the app works.
+      - name: Sign in as the release app
+        id: app
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
       - uses: actions/checkout@v5
         with:
@@ -54,7 +77,7 @@ jobs:
       - name: Tag and publish the release
         if: ${{ !inputs.dry_run }}
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}   # the ruleset lets only the app make tags
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
