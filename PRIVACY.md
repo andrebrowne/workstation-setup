@@ -92,6 +92,8 @@ each:
 | --- | --- | --- | --- |
 | `modern-cli` | **gh** (GitHub CLI) | Pseudonymous usage telemetry, on by default since v2.91 ([GitHub's docs](https://docs.github.com/en/github-cli/github-cli/github-cli-telemetry)) | Turns it off (`gh config set telemetry disabled`). Extensions and Copilot CLI have their own settings. |
 | `modern-cli` | **trufflehog** | By default, checks each credential it finds by trying it against that provider's API (for example AWS), and checks for updates | Nothing; verifying credentials is its main feature. For a scan that stays on your Mac, use `trufflehog --no-verification --no-update …`. |
+| `aws` | **AWS CLI** | A session id (a hash of a per-machine id, your terminal and the time, renewed after 30 idle minutes) added to the User-Agent of every request it makes to AWS, on by default; the CLI's source calls this telemetry | Turns it off (`AWS_CLI_SESSION_ID_DISABLED=true` in `~/.zshenv`). The User-Agent still names the CLI version, your OS and the CLI features in use, with no switch; it goes only to the AWS services you call. |
+| `python` | **uv** | No telemetry. Like pip, it adds its version, your Python version, OS and CPU to the User-Agent of each package download, which PyPI uses for its download statistics | Nothing; there's no switch. It only talks to the package indexes and Python download mirrors you use. |
 | `bun` | **Bun** | Anonymous analytics, on by default | Turns it off (`telemetry = false` at the top of `~/.bunfig.toml`). |
 | `ios` | **CocoaPods**, **fastlane** | Install stats (CocoaPods) and usage metrics (fastlane), on by default | Turns both off (`COCOAPODS_DISABLE_STATS=true` and `FASTLANE_OPT_OUT_USAGE=1` in `~/.zshenv`). |
 | `mise` | **mise** | Download statistics to its version server after each install, on by default | Turns it off (`MISE_USE_VERSIONS_HOST_TRACK=false` in `~/.zshenv`). |
@@ -105,10 +107,11 @@ usage metrics and error reports (`DISABLE_TELEMETRY=1`, `DISABLE_ERROR_REPORTING
 **Firefox**'s telemetry and Studies (Mozilla enterprise policy in
 `/Library/Preferences/org.mozilla.firefox`; undo with `sudo defaults delete
 /Library/Preferences/org.mozilla.firefox`). Docker Desktop, Warp, Chrome, Sourcetree and
-the JetBrains IDEs only have an in-app switch, so setup tells you where it is and lists
+the JetBrains IDEs (`intellij`, `webstorm`, `pycharm`, and the ones `c`, `golang` and `ruby`
+install) only have an in-app switch, so setup tells you where it is and lists
 them again at the end of the run. OrbStack has no documented switch.
 
-The other opt-ins added with these (gitleaks, git-mob, git-duet, shellcheck, the Cloud
+The other opt-ins added with these (gitleaks, git-mob, git-duet, shellcheck, just, the Cloud
 Foundry CLIs, the Spring Boot CLI, Temurin) have no telemetry that we know of. Installing
 Rosetta 2 for `cred-alert` (asked at the end of the run) accepts Apple's license.
 

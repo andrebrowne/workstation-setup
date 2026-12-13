@@ -11,7 +11,7 @@ brew install --cask temurin@25
 set -e
 append_once 'export JAVA_HOME="$(/usr/libexec/java_home -v 25)"' ~/.zshenv
 
-# more java tools
+# Maven and Gradle. No IDE: add the intellij opt-in for IntelliJ IDEA.
 source ${MY_DIR}/scripts/opt-in/java-tools.sh
 
 # Checked at the end of the run (scripts/helpers/smoke.sh)

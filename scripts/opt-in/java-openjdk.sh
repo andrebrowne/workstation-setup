@@ -14,7 +14,7 @@ append_once "export PATH=\"$(brew --prefix)/opt/openjdk/bin:\$PATH\"" ~/.zshenv
 append_once "export CPPFLAGS=\"-I$(brew --prefix)/opt/openjdk/include\"" ~/.zshenv
 set -e
 
-# more java tools
+# Maven and Gradle. No IDE: add the intellij opt-in for IntelliJ IDEA.
 source ${MY_DIR}/scripts/opt-in/java-tools.sh
 
 # Checked at the end of the run (scripts/helpers/smoke.sh)

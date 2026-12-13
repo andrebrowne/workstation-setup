@@ -155,7 +155,7 @@ Or just some opt-ins:
 
 You get one line per opt-in as it goes, a summary at the end, and a log per opt-in in `test/logs/run-all-<timestamp>/`. Next to each log, `<name>.log.check` lists exactly what failed.
 
-**A full run takes about an hour and a half,** mostly downloads. The first recorded run took 93 minutes on an Apple Silicon MacBook: 7 for the defaults, then about 2 per opt-in. The slowest was `java`, at 9 minutes (Temurin plus IntelliJ IDEA), and the JetBrains IDEs are several GB each. Times depend on your Mac and your connection. `run-all` prints an estimate when it starts, worked out from earlier runs, and shows each opt-in's time as it goes. It's meant to run in the background, for example before a release. Use `run` or `run-all <name>` while you're working on something. To see an estimate without running anything:
+**A full run takes about an hour and a half,** mostly downloads. The first recorded run took 93 minutes on an Apple Silicon MacBook: 7 for the defaults, then about 2 per opt-in. The slowest was `java`, at 9 minutes (Temurin plus IntelliJ IDEA, which has since moved to the `intellij` opt-in), and the JetBrains IDEs are several GB each. Times depend on your Mac and your connection. `run-all` prints an estimate when it starts, worked out from earlier runs, and shows each opt-in's time as it goes. It's meant to run in the background, for example before a release. Use `run` or `run-all <name>` while you're working on something. To see an estimate without running anything:
 
 ```bash
 ./test/coverage.sh estimate java spring-boot

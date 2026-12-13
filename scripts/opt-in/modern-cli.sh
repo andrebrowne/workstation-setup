@@ -5,6 +5,7 @@ echo
 echo "Installing modern command-line utilities"
 
 brew install gh          # GitHub CLI
+brew install just        # command runner for a project's recipes (a justfile; make without the build system)
 brew install ripgrep     # fast recursive search (rg)
 brew install fd          # fast, friendly find
 brew install bat         # cat with syntax highlighting
@@ -38,6 +39,7 @@ set -e
 # Checked at the end of the run (scripts/helpers/smoke.sh)
 smoke gh 'gh --version'
 smoke gh-telemetry-off '[ "$(gh config get telemetry)" = disabled ]'
+smoke just 'just --version'
 smoke ripgrep 'rg --version'
 smoke fd 'fd --version'
 smoke bat 'bat --version'

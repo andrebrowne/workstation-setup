@@ -6,7 +6,8 @@
 # doesn't hide the others. Two opinionated skips keep the run lean; each one can be
 # turned back on from the workflow_dispatch form:
 #   - container runtime opt-ins (they overlap; several install their own `docker`)
-#   - JetBrains IDE casks (multi-GB each); the rest of their language opt-in still runs
+#   - JetBrains IDE casks (multi-GB each): the IDE-only opt-ins (intellij, pycharm, webstorm)
+#     then install nothing, and the rest of c, golang and ruby still runs
 #
 # Environment variables:
 #   - INPUTS: the workflow_dispatch inputs as JSON, e.g. {"colima":true,"pycharm":true}
@@ -31,6 +32,9 @@ for cask in "${jetbrains_casks[@]}"; do
   enabled "$cask" || SKIP_CASKS+=" $cask"
 done
 export SKIP_CASKS
+# Like setup.sh: no Homebrew 7 [y/n] prompts before installs (CI has no terminal, so it
+# wouldn't ask anyway; this keeps the two in step).
+export HOMEBREW_NO_ASK=1
 # Skipped casks are deliberately not installed, so don't smoke-check them either.
 export SMOKE_SKIP="$SKIP_CASKS"
 

@@ -1,17 +1,18 @@
 echo
 echo "Installing Python tools"
 
-# Don't stop if PyCharm fails
+# uv: Python package and project manager (replaces pip, pip-tools, pipx, virtualenv and
+# pyenv). It installs Python versions on demand (`uv python install`, or the first
+# `uv run`/`uv sync` in a project), so no Homebrew Python is needed here. For the PyCharm
+# IDE, which this opt-in used to install, use the pycharm opt-in.
+#
+# uv has no telemetry. Like pip, it tells the package index (PyPI) its own version, your
+# Python version and OS in the User-Agent of each download; there's no switch for that.
+
+# Don't stop if uv fails
 set +e
-# guard against pre-installed pycharm
-brew install --cask pycharm --force
-privacy_note "PyCharm: Settings → Appearance & Behavior → System Settings → Data Sharing (a free license may require it)"
+brew install uv
 set -e
 
-#source ${MY_DIR}/scripts/common/download-jetbrains-ide-prefs.sh
-#pushd ~/workspace/jetbrains-ide-prefs/cli
-#./bin/ide_prefs install --ide=pycharm
-#popd
-
 # Checked at the end of the run (scripts/helpers/smoke.sh)
-smoke_app pycharm PyCharm
+smoke uv 'uv --version'
