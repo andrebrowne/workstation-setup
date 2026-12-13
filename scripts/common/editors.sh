@@ -19,7 +19,7 @@ echo "Uncomment what you want."
 # brew install --cask sublime-text
 # brew install --cask textmate
 # brew install --cask macvim
-# brew install --cask jetbrains-toolbox --force # guard against pre-installed jetbrains-toolbox
+# JetBrains Toolbox is the jetbrains-toolbox opt-in: ./setup.sh jetbrains-toolbox
 
 set -e
 

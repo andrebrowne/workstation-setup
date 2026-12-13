@@ -80,6 +80,9 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 # Java, Node and Python with their JetBrains IDEs
 ./setup.sh java intellij node webstorm python pycharm
 
+# Or let JetBrains Toolbox install and update the IDEs
+./setup.sh java node python jetbrains-toolbox
+
 # Platforms and infrastructure
 ./setup.sh docker-cli kubernetes cloud-foundry opentofu concourse
 ```
@@ -117,6 +120,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `java` | Eclipse Temurin 25 (LTS) + java-tools (no IDE; add `intellij`) | Language | 🟢 FOSS | No |
 | `java-openjdk` | Latest Homebrew OpenJDK (may be non-LTS) + java-tools (no IDE; add `intellij`) | Language | 🟢 FOSS | No |
 | `java-tools` | Maven, Gradle | Build tools | 🟢 FOSS | No |
+| `jetbrains-toolbox` | JetBrains Toolbox: installs and updates the JetBrains IDEs (use it instead of `intellij`, `webstorm`, `pycharm`) | IDE manager | 🔴 Proprietary | Usage stats only if you agree in the app; update checks and IDE downloads from JetBrains |
 | `kubernetes` | kubectl, helm, k9s, kubectx, kustomize, stern | Kubernetes tools | 🟢 FOSS | No |
 | `mise` | Polyglot runtime / version manager | Version manager | 🟢 FOSS | Download statistics turned off by this setup |
 | `modern-cli` | gh (telemetry turned off), just, ripgrep, fd, bat, eza, fzf, zoxide, delta, shellcheck, trufflehog, lazygit, starship… | CLI tools | 🟢 FOSS | gh telemetry (turned off by this setup); trufflehog tries found credentials against their providers; tealdeer downloads its pages from GitHub |

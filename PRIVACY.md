@@ -115,6 +115,10 @@ The other opt-ins added with these (gitleaks, git-mob, git-duet, shellcheck, jus
 Foundry CLIs, the Spring Boot CLI, Temurin) have no telemetry that we know of. Installing
 Rosetta 2 for `cred-alert` (asked at the end of the run) accepts Apple's license.
 
+JetBrains Toolbox (`jetbrains-toolbox`) sends usage statistics only if you agree to it in
+the app. It checks for its own updates and downloads the IDEs you pick from JetBrains; an
+IDE you install from it has the same in-app usage-statistics switch as the IDE opt-ins.
+
 Another Redis Desktop Manager (`another-redis-desktop-manager`) has no telemetry that we
 know of either; it checks GitHub for a new release at launch and only downloads one if
 you say so.
