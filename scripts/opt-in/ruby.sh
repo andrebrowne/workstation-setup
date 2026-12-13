@@ -3,7 +3,7 @@ echo "Installing Ruby tools and latest Ruby"
 # Don't stop if a Ruby tool fails
 set +e
 brew install rbenv
-cp files/.irbrc ~/.irbrc
+[ -e ~/.irbrc ] || cp "${MY_DIR}/files/.irbrc" ~/.irbrc   # keep the user's own
 brew install readline
 # Persist rbenv init so future shells get the shims (the eval below only affects this run)
 append_once 'eval "$(rbenv init - zsh)"' ~/.zshenv

@@ -5,8 +5,10 @@ set +e
 brew install --cask iterm2
 
 # Apply the bundled iTerm2 preferences. Lives here (not in common config) so it only
-# lands for people who actually opt into iTerm2.
-cp files/com.googlecode.iterm2.plist ~/Library/Preferences
+# lands for people who actually opt into iTerm2. An existing plist is left alone: it holds
+# the user's own iTerm2 settings (or these, from an earlier run).
+[ -e ~/Library/Preferences/com.googlecode.iterm2.plist ] ||
+  cp "${MY_DIR}/files/com.googlecode.iterm2.plist" ~/Library/Preferences
 
 # Add iTerm to the dock (skip if it's already there, e.g. on a re-run)
 command -v dockutil >/dev/null || brew install dockutil

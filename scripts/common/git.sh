@@ -4,12 +4,17 @@ brew install git
 
 echo
 echo "Setting global Git configurations"
-git config --global core.editor "$(brew --prefix)/bin/vim"
-git config --global transfer.fsckobjects true
+# Set a global Git value only if it isn't set yet, so a re-run keeps whatever the user has
+# changed since (git-aliases.sh uses it too).
+git_config_once() {
+  git config --global --get "$1" >/dev/null || git config --global "$1" "$2"
+}
+git_config_once core.editor "$(brew --prefix)/bin/vim"
+git_config_once transfer.fsckobjects true
 
 mkdir -p ~/.git_templates
-git config --global init.templateDir ~/.git_templates
-echo "ref: refs/heads/main" > ~/.git_templates/HEAD
+git_config_once init.templateDir ~/.git_templates
+[ -e ~/.git_templates/HEAD ] || echo "ref: refs/heads/main" > ~/.git_templates/HEAD
 
 # Pair-programming commit attribution is an opt-in: ./setup.sh git-mob (or the older git-duet)
 
