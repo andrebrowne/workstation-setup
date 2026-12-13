@@ -24,7 +24,7 @@ Releases use calendar versions, `YYYY.MM.N` (`.github/scripts/next-version.sh`),
 ## Architecture
 
 `setup.sh` is the orchestrator:
-1. Caches sudo (`sudo true`); sources `scripts/helpers/telemetry.sh` and runs two separate opt-in prompts (our reporting via `analytics_consent`, then Homebrew's own analytics via `homebrew_analytics_consent`); exports `HOMEBREW_NO_ANALYTICS=1` unless the Homebrew opt-in was taken; fires the `setup_start` event.
+1. Caches sudo (`sudo true`); sources `scripts/helpers/telemetry.sh` and runs two separate opt-in prompts (our reporting via `analytics_consent`, then Homebrew's own analytics via `homebrew_analytics_consent`); exports `HOMEBREW_NO_ANALYTICS=1` unless the Homebrew opt-in was taken; exports `HOMEBREW_NO_ASK=1` so Homebrew 7's default ask mode doesn't stop installs at a `[y/n]` prompt in a terminal (CI and headless test runs have no TTY, so they'd never catch it; `install-opt-ins.sh` exports it too); fires the `setup_start` event.
 2. Sources `scripts/common/homebrew.sh` **first** (everything else depends on `brew`).
 3. Sources the rest of `scripts/common/*.sh` in a fixed order (always-installed defaults).
 4. Loops over CLI args, sourcing `scripts/opt-in/<arg>.sh` for each; a missing file just prints a warning and continues.
