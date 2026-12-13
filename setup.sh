@@ -36,6 +36,10 @@ homebrew_analytics_consent   # Homebrew's own analytics (separate opt-in)
 if (( HOMEBREW_ANALYTICS_ENABLED != 1 )); then
     export HOMEBREW_NO_ANALYTICS=1
 fi
+# Homebrew 7 asks [y/n] before any install that pulls in dependencies, whenever it has a
+# terminal. That would stop this run over and over, so it's turned off for the whole run
+# (and the optional steps it starts at the end). Your own brew commands still ask.
+export HOMEBREW_NO_ASK=1
 analytics_event start "$@"
 
 # Note: Homebrew needs to be set up first

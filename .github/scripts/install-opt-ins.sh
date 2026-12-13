@@ -32,6 +32,9 @@ for cask in "${jetbrains_casks[@]}"; do
   enabled "$cask" || SKIP_CASKS+=" $cask"
 done
 export SKIP_CASKS
+# Like setup.sh: no Homebrew 7 [y/n] prompts before installs (CI has no terminal, so it
+# wouldn't ask anyway; this keeps the two in step).
+export HOMEBREW_NO_ASK=1
 # Skipped casks are deliberately not installed, so don't smoke-check them either.
 export SMOKE_SKIP="$SKIP_CASKS"
 
