@@ -42,11 +42,11 @@ on:
         type: boolean
         default: false
       intellij-idea:
-        description: 'JetBrains IDE: intellij-idea (java-tools opt-in)'
+        description: 'JetBrains IDE: intellij-idea (intellij opt-in)'
         type: boolean
         default: false
       pycharm:
-        description: 'JetBrains IDE: pycharm (python opt-in)'
+        description: 'JetBrains IDE: pycharm (pycharm opt-in)'
         type: boolean
         default: false
       rubymine:
@@ -54,7 +54,7 @@ on:
         type: boolean
         default: false
       webstorm:
-        description: 'JetBrains IDE: webstorm (node opt-in)'
+        description: 'JetBrains IDE: webstorm (webstorm opt-in)'
         type: boolean
         default: false
 

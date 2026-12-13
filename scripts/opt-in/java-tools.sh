@@ -1,9 +1,11 @@
 echo
-echo "Installing Java Development tools"
+echo "Installing Java build tools"
+
+# Maven and Gradle. For the IntelliJ IDEA IDE, which this opt-in used to install, use the
+# intellij opt-in.
+
 # Don't stop if a Java tool fails
 set +e
-brew install --cask intellij-idea --force # guard against pre-installed intellij
-privacy_note "IntelliJ IDEA: Settings → Appearance & Behavior → System Settings → Data Sharing (a free license may require it)"
 # maven and maven-deluxe both provide `mvn`, so Homebrew can only link one of them.
 if brew list --formula maven >/dev/null 2>&1; then
   echo "Skipping maven-deluxe: Homebrew's maven is already installed, and both provide mvn."
@@ -22,12 +24,6 @@ fi
 brew install gradle
 set -e
 
-#source ${MY_DIR}/scripts/common/download-jetbrains-ide-prefs.sh
-#pushd ~/workspace/jetbrains-ide-prefs/cli
-#./bin/ide_prefs install --ide=intellij
-#popd
-
 # Checked at the end of the run (scripts/helpers/smoke.sh)
-smoke_app intellij-idea 'IntelliJ IDEA'
 smoke "$MVN_FORMULA" 'mvn -v'
 smoke gradle 'gradle --version'
