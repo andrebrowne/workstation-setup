@@ -77,9 +77,14 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 # Lots of languages
 ./setup.sh java ruby node golang python c rust
 
+# Java, Node and Python with their JetBrains IDEs
+./setup.sh java intellij node webstorm python pycharm
+
 # Platforms and infrastructure
 ./setup.sh docker-cli kubernetes cloud-foundry opentofu concourse
 ```
+
+> **Moved: the JetBrains IDEs for Java, Node and Python are now opt-ins of their own.** `node` installs Node.js only (WebStorm is now `webstorm`); `java`, `java-openjdk` and `java-tools` install no IDE (IntelliJ IDEA is now `intellij`); and `python` installs [uv](https://docs.astral.sh/uv/) instead of PyCharm (now `pycharm`). If you used to run `./setup.sh node java python` for the IDEs, add them by name: `./setup.sh node webstorm java intellij python pycharm`.
 
 **Privacy key:** 🟢 FOSS — open source, little/no telemetry · 🟡 Mixed — open source with telemetry, source-available, or freemium · 🔴 Proprietary — closed source, usually account/telemetry.
 
@@ -87,6 +92,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | --- | --- | --- | --- | --- |
 | `1password` | 1Password app + CLI | Password manager | 🔴 Proprietary | Account sync (end-to-end encrypted); usage data only if you opt in |
 | `another-redis-desktop-manager` | Redis GUI: browse and edit keys, run commands (works with Redis in a container) | Database GUI | 🟢 FOSS | Update checks (GitHub releases) |
+| `aws` | AWS CLI (v2) | Cloud CLI | 🟢 FOSS | Session id in each request to AWS turned off by this setup (`AWS_CLI_SESSION_ID_DISABLED=true`); requests still name the CLI version, OS and features used |
 | `bitwarden` | Bitwarden app + CLI (self-hostable) | Password manager | 🟢 FOSS | Account sync (end-to-end encrypted; can be self-hosted) |
 | `bun` | JS runtime, bundler & package manager | Runtime | 🟢 FOSS | Analytics turned off by this setup (`telemetry = false` in `~/.bunfig.toml`) |
 | `c` | C/C++ build tools (cmake, ninja, universal-ctags…) + CLion IDE | Language / IDE | 🟡 Mixed | CLion: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
@@ -106,20 +112,22 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `golang` | Go toolchain + GoLand IDE | Language / IDE | 🟡 Mixed | Go telemetry stays on your Mac unless you opt in; GoLand: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
 | `google-chrome` | Google Chrome | Browser | 🔴 Proprietary | ⚠️ Usage stats, Safe Browsing and sync with Google; setup reminds you where to turn usage stats off |
 | `ios` | CocoaPods, Carthage & fastlane | iOS dev | 🟢 FOSS | CocoaPods stats and fastlane usage metrics turned off by this setup |
+| `intellij` | IntelliJ IDEA (Java/Kotlin IDE; used to come with `java`/`java-tools`) | IDE | 🔴 Proprietary | IntelliJ IDEA: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
 | `iterm2` | macOS terminal emulator | Terminal | 🟡 Mixed | Update checks |
-| `java` | Eclipse Temurin 25 (LTS) + java-tools | Language | 🟢 FOSS | No (IntelliJ: see `java-tools`) |
-| `java-openjdk` | Latest Homebrew OpenJDK (may be non-LTS) + java-tools | Language | 🟢 FOSS | No (IntelliJ: see `java-tools`) |
-| `java-tools` | Maven, Gradle + IntelliJ IDEA | Build / IDE | 🟡 Mixed | IntelliJ IDEA: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
+| `java` | Eclipse Temurin 25 (LTS) + java-tools (no IDE; add `intellij`) | Language | 🟢 FOSS | No |
+| `java-openjdk` | Latest Homebrew OpenJDK (may be non-LTS) + java-tools (no IDE; add `intellij`) | Language | 🟢 FOSS | No |
+| `java-tools` | Maven, Gradle | Build tools | 🟢 FOSS | No |
 | `kubernetes` | kubectl, helm, k9s, kubectx, kustomize, stern | Kubernetes tools | 🟢 FOSS | No |
 | `mise` | Polyglot runtime / version manager | Version manager | 🟢 FOSS | Download statistics turned off by this setup |
-| `modern-cli` | gh (telemetry turned off), ripgrep, fd, bat, eza, fzf, zoxide, delta, shellcheck, trufflehog, lazygit, starship… | CLI tools | 🟢 FOSS | gh telemetry (turned off by this setup); trufflehog tries found credentials against their providers; tealdeer downloads its pages from GitHub |
+| `modern-cli` | gh (telemetry turned off), just, ripgrep, fd, bat, eza, fzf, zoxide, delta, shellcheck, trufflehog, lazygit, starship… | CLI tools | 🟢 FOSS | gh telemetry (turned off by this setup); trufflehog tries found credentials against their providers; tealdeer downloads its pages from GitHub |
 | `nix` | Nix package manager (Determinate installer) | Package manager | 🟢 FOSS | Determinate telemetry and crash reports turned off by this setup (for the installer and the shell) |
-| `node` | Node.js + WebStorm IDE | Runtime / IDE | 🟡 Mixed | npm update checks; WebStorm: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
+| `node` | Node.js (no IDE; add `webstorm`) | Runtime | 🟢 FOSS | npm update checks |
 | `opentofu` | OpenTofu (open-source Terraform fork) | IaC | 🟢 FOSS | No |
 | `orbstack` | Fast Docker & Linux VM app | Container app | 🔴 Proprietary | ⚠️ Usage data (per its privacy policy, with no switch) and license checks |
 | `pnpm` | Fast Node package manager | Package manager | 🟢 FOSS | Update checks |
 | `podman` | Daemonless container engine | Container engine | 🟢 FOSS | No |
-| `python` | PyCharm IDE | IDE | 🔴 Proprietary | PyCharm: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
+| `pycharm` | PyCharm (Python IDE; used to be the `python` opt-in) | IDE | 🔴 Proprietary | PyCharm: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
+| `python` | uv (Python versions, packages and projects; no IDE, add `pycharm`) | Language | 🟢 FOSS | No telemetry; like pip, tells the package index its version, your Python version and OS |
 | `rancher` | Rancher Desktop (containers + Kubernetes) | Container app | 🟢 FOSS | Usage statistics turned off by this setup (before first launch; otherwise it tells you how) |
 | `raycast` | Launcher & productivity app | Launcher | 🔴 Proprietary | Optional account, cloud sync and AI (see its privacy policy) |
 | `ruby` | rbenv + latest Ruby + RubyMine IDE | Language / IDE | 🟡 Mixed | RubyMine: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
@@ -129,6 +137,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `spring-boot` | Spring Boot CLI (installs Temurin 25 first if there's no JDK) | Framework CLI | 🟢 FOSS | No |
 | `terraform` | Terraform (HashiCorp tap) | IaC | 🟡 Mixed | Version and security checks to HashiCorp (`CHECKPOINT_DISABLE=1`) |
 | `warp` | AI / collaborative terminal | Terminal | 🔴 Proprietary | ⚠️ Analytics and crash reports, on by default; setup reminds you where to turn them off; AI features send commands to the cloud |
+| `webstorm` | WebStorm (JavaScript/TypeScript IDE; used to come with `node`) | IDE | 🔴 Proprietary | WebStorm: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
 | `zed` | High-performance code editor | Editor | 🟡 Mixed | Crash reports and usage metrics turned off by this setup (in a new settings file; otherwise it tells you how) |
 
 **Privacy** is the license. **Sends data?** is what the tool sends on its own: ⚠️ marks usage data or telemetry that stays on unless you turn it off yourself; where an app has no setting this setup can change, setup prints where to find it and lists those again at the end. "Turned off by this setup" means it ships off, and a smoke check makes sure it stays that way. **No** means it only downloads what it needs and talks to the servers you point it at. This comes from each tool's own docs as of November 2026; tools change, so check before you rely on it.
