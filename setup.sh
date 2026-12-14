@@ -12,6 +12,8 @@
 #                        (they're still saved to ~/workstation-post-install.sh)
 #   - SUDO_KEEPALIVE:   Set to 1 to keep your password cached for the whole run without the
 #                        prompt, or 0 to leave it off without the prompt (see scripts/helpers/sudo.sh)
+#   - OVERWRITE_SETTINGS: Set to 1 to reset settings and seeded files you've changed to this
+#                        repo's defaults, or 0 to keep them, without the re-run prompt
 #
 
 # Fail immediately if any errors occur
@@ -30,6 +32,9 @@ source ${MY_DIR}/scripts/helpers/shell-config.sh
 source ${MY_DIR}/scripts/helpers/post-install.sh
 source ${MY_DIR}/scripts/helpers/smoke.sh
 post_install_init
+
+# A re-run keeps settings the user changed since the first run, unless they ask for a reset.
+overwrite_settings_consent
 
 # Privacy-first: our reporting and Homebrew's analytics are both OFF by default, each
 # with its own separate opt-in. The prompts happen here, before the long install.
