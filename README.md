@@ -198,7 +198,7 @@ A: Yes. Homebrew skips what's already installed, shell config lines aren't added
 
 _Q: Should I run this with `sudo`?_
 
-A: No. `setup.sh` will ask you for your password take care of that for you.
+A: No. `setup.sh` asks for your password once, at the start. macOS's `sudo` forgets it after 5 minutes, and a few installs later in the run need it again (apps with a `.pkg` installer, such as Zoom and Temurin), so setup also asks whether to keep it cached until the run finishes (default *no*). Say yes and setup refreshes sudo's cached password once a minute in the background, then makes sudo forget it when setup ends; until then, anything you run in that terminal can use `sudo` without asking. Say no and setup asks for your password again whenever it needs it. For an unattended run, set `SUDO_KEEPALIVE=1` (or `SUDO_KEEPALIVE=0` to say no without the question). If your `sudo` needs no password, there's nothing to ask.
 
 _Q: I'm getting permission errors such as the one below:_
 ```sh 
