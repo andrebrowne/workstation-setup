@@ -9,6 +9,19 @@ append_once() {
   grep -qxF -- "$1" "$2" || echo "$1" >> "$2"
 }
 
+# move_shell_line LINE FROM TO: make sure LINE is in TO (once) and no longer in FROM, where
+# an earlier version of setup put it. Rewrites FROM in place, keeping its other lines.
+move_shell_line() {
+  append_once "$1" "$3"
+  if [ -f "$2" ] && grep -qxF -- "$1" "$2"; then
+    local tmp
+    tmp=$(mktemp)
+    grep -vxF -- "$1" "$2" > "$tmp" || true
+    cat "$tmp" > "$2"
+    rm -f "$tmp"
+  fi
+}
+
 # The settings helpers below only write what isn't there yet, so a re-run keeps the user's
 # changes. OVERWRITE_SETTINGS=1 (or answering yes in overwrite_settings_consent) makes them
 # write the repo's defaults again.
