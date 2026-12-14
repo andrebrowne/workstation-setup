@@ -194,7 +194,7 @@ To try your changes without touching your own Mac, run `setup.sh` in a throwaway
 ## Frequently Asked Questions and Troubleshooting
 _Q: Can I rerun `setup.sh`?_
 
-A: Yes. Homebrew skips what's already installed, shell config lines aren't added twice, and settings you've changed since the first run are kept: preference files and dotfiles it seeds (Rectangle, iTerm2, `.irbrc`), global Git settings and aliases, and macOS settings are only written when they're missing, and the Dock is only rearranged if it has neither Chromium nor Ghostty in it. That also means a re-run won't apply this repo's newer defaults over your own; to get one back, delete the file or setting and run again. It asks about the optional steps at the end again (default No).
+A: Yes. Homebrew skips what's already installed, shell config lines aren't added twice, and settings you've changed since the first run are kept: preference files and dotfiles it seeds (Rectangle, iTerm2, `.irbrc`), global Git settings and aliases, and macOS settings are only written when they're missing, and the Dock is only rearranged if it has neither Chromium nor Ghostty in it. If you want this repo's defaults back over your own changes, a re-run asks at the start whether to reset them (default No); `OVERWRITE_SETTINGS=1 ./setup.sh` resets them and `OVERWRITE_SETTINGS=0` keeps them, without the question. To reset just one, delete that file or setting and run again. It asks about the optional steps at the end again (default No).
 
 _Q: Should I run this with `sudo`?_
 
