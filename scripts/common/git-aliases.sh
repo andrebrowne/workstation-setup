@@ -2,7 +2,7 @@ echo
 echo "Setting up Git aliases..."
 # An older version added alias.gst again on every run: fold those copies into one
 [ "$(git config --global --get-all alias.gst | wc -l)" -le 1 ] || git config --global --replace-all alias.gst status
-# Each alias is only set if it isn't yet (git_config_once, from git.sh), so a re-run keeps
+# Each alias is only set if it isn't yet (git_config_once, from scripts/helpers/shell-config.sh), so a re-run keeps
 # the user's own definitions.
 git_config_once alias.gst status
 git_config_once alias.st status

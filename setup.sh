@@ -10,6 +10,8 @@
 #   - ENABLE_ANALYTICS: Set to 1 to opt in to anonymous usage reporting without the prompt
 #   - SKIP_POST_INSTALL: Set to 1 to skip the optional-steps prompts at the end
 #                        (they're still saved to ~/workstation-post-install.sh)
+#   - OVERWRITE_SETTINGS: Set to 1 to reset settings and seeded files you've changed to this
+#                        repo's defaults, or 0 to keep them, without the re-run prompt
 #
 
 # Fail immediately if any errors occur
@@ -26,6 +28,9 @@ source ${MY_DIR}/scripts/helpers/shell-config.sh
 source ${MY_DIR}/scripts/helpers/post-install.sh
 source ${MY_DIR}/scripts/helpers/smoke.sh
 post_install_init
+
+# A re-run keeps settings the user changed since the first run, unless they ask for a reset.
+overwrite_settings_consent
 
 # Privacy-first: our reporting and Homebrew's analytics are both OFF by default, each
 # with its own separate opt-in. The prompts happen here, before the long install.
