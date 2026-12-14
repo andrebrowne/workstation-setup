@@ -26,6 +26,8 @@
 #   SKIP_POST_INSTALL  passed to setup.sh (default 1 here, so runs are unattended; run-all
 #                      runs the optional steps itself, answering yes)
 #   ENABLE_ANALYTICS   leave unset: test runs force SKIP_ANALYTICS=1 so they don't report
+#   SUDO_KEEPALIVE     passed to setup.sh (default 1 here: if the image's sudo needs a
+#                      password, you type it once and the run doesn't stop for it again)
 #   VM_DISK_GB / VM_CPU / VM_MEMORY_MB   ws-base sizing (default 100 / 4 / 8192)
 #   RECORD=1           also record a run-all of just some opt-ins in the coverage history
 #
@@ -150,7 +152,7 @@ run_setup() {
     case "$term" in ""|dumb) term=xterm-256color ;; esac
     TERM="$term" ssh -tt "${SSH_OPTS[@]}" "$VM_USER@$VM_IP" \
       "cd ~/workstation-setup && set -o pipefail && \
-       SKIP_ANALYTICS=1 SKIP_POST_INSTALL=${SKIP_POST_INSTALL:-1} ./setup.sh$args 2>&1 | tee ~/setup.log"
+       SKIP_ANALYTICS=1 SKIP_POST_INSTALL=${SKIP_POST_INSTALL:-1} SUDO_KEEPALIVE=${SUDO_KEEPALIVE-1} ./setup.sh$args 2>&1 | tee ~/setup.log"
     status=$?
     set -e
   else
@@ -164,7 +166,7 @@ run_setup() {
 printf '\e[3;0;0t\e[8;200;400t'
 cd ~/workstation-setup || exit 1
 set -o pipefail
-SKIP_ANALYTICS=1 SKIP_POST_INSTALL=${SKIP_POST_INSTALL:-1} ./setup.sh$args 2>&1 | tee ~/setup.log
+SKIP_ANALYTICS=1 SKIP_POST_INSTALL=${SKIP_POST_INSTALL:-1} SUDO_KEEPALIVE=${SUDO_KEEPALIVE-1} ./setup.sh$args 2>&1 | tee ~/setup.log
 status=\$?
 echo "\$status" > ~/setup.exit
 printf '\nsetup.sh finished with exit code %s. You can close this window.\n' "\$status"

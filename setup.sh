@@ -10,18 +10,22 @@
 #   - ENABLE_ANALYTICS: Set to 1 to opt in to anonymous usage reporting without the prompt
 #   - SKIP_POST_INSTALL: Set to 1 to skip the optional-steps prompts at the end
 #                        (they're still saved to ~/workstation-post-install.sh)
+#   - SUDO_KEEPALIVE:   Set to 1 to keep your password cached for the whole run without the
+#                        prompt, or 0 to leave it off without the prompt (see scripts/helpers/sudo.sh)
 #
 
 # Fail immediately if any errors occur
 set -e
 
-echo "Caching password..."
-sudo -K
-sudo true;
+MY_DIR="$(dirname "$0")"
+
+# Ask for the password once, up front. Keeping it cached past sudo's 5 minutes is a
+# separate opt-in, asked below with the other questions.
+source ${MY_DIR}/scripts/helpers/sudo.sh
+sudo_init
 # clear fails on a dumb or missing TERM (IDE shells, ssh without a tty); that's no reason to stop
 clear 2>/dev/null || true
 
-MY_DIR="$(dirname "$0")"
 source ${MY_DIR}/scripts/helpers/shell-config.sh
 source ${MY_DIR}/scripts/helpers/post-install.sh
 source ${MY_DIR}/scripts/helpers/smoke.sh
@@ -36,6 +40,7 @@ homebrew_analytics_consent   # Homebrew's own analytics (separate opt-in)
 if (( HOMEBREW_ANALYTICS_ENABLED != 1 )); then
     export HOMEBREW_NO_ANALYTICS=1
 fi
+sudo_keepalive_consent       # keep the password cached for the whole run (separate opt-in)
 # Homebrew 7 asks [y/n] before any install that pulls in dependencies, whenever it has a
 # terminal. That would stop this run over and over, so it's turned off for the whole run
 # (and the optional steps it starts at the end). Your own brew commands still ask.
